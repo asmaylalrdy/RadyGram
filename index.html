@@ -5,32 +5,47 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RadyGram - تعلم قواعد الإنجليزية</title>
 <link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#1d4ed8">
+<meta name="theme-color" content="#6d28d9">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6fc;color:#0f172a;line-height:1.8}
-header{position:sticky;top:0;background:#1d4ed8;color:#fff;padding:10px 14px}
-nav{display:flex;gap:8px;margin-top:8px}
-button,input{font:inherit;border-radius:12px;border:1px solid #cbd5e1;padding:8px 12px;background:#fff;color:#0f172a}
-nav button{flex:1}
-main{max-width:720px;margin:auto;padding:14px}
-.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:14px;margin-bottom:12px}
-.wide{display:block;width:100%;text-align:start;margin-bottom:8px}
-.en{direction:ltr;text-align:left;background:#f1f5f9;border-radius:10px;padding:8px 12px;margin:8px 0}
-.ok{background:#dcfce7}.bad{background:#fee2e2}
-input{width:100%;margin-bottom:10px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Cairo,Arial,sans-serif;background:#f6f3ff;color:#241b3a;line-height:1.8;padding-bottom:90px}
+header{background:linear-gradient(135deg,#6d28d9,#db2777);color:#fff;padding:20px 18px 24px;border-radius:0 0 28px 28px;box-shadow:0 8px 24px #6d28d944}
+header h1{margin:0;font-size:26px}
+header p{margin:0 0 10px;opacity:.9}
+.track{height:10px;background:#ffffff40;border-radius:9px;overflow:hidden}
+#bar{height:100%;width:0;background:#fde047;transition:width .5s}
+main{max-width:720px;margin:auto;padding:16px}
+button,input{font:inherit;color:inherit;border:0;border-radius:16px;padding:10px 16px;background:#ede9fe}
+button:active{transform:scale(.97)}
+.card{background:#fff;border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 4px 18px #4c1d9514}
+h2,h3{margin:0 0 8px;color:#6d28d9}
+.wide{display:block;width:100%;text-align:start;margin-bottom:10px;background:#fff;border:2px solid #ede9fe}
+.item{display:flex;align-items:center;gap:12px;box-shadow:0 4px 14px #4c1d9512;animation:up .35s both}
+.badge{flex:none;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:19px}
+.item b{flex:1}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.en{direction:ltr;text-align:left;background:#f5f3ff;border-left:5px solid #db2777;border-radius:14px;padding:10px 14px;margin:12px 0 4px}
+.wide.ok{background:#dcfce7;border-color:#22c55e}
+.wide.bad{background:#fee2e2;border-color:#ef4444}
+input{width:100%;background:#fff;border:2px solid #ddd6fe;margin-bottom:8px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:10px;background:#fff;box-shadow:0 -4px 20px #4c1d951a;border-radius:24px 24px 0 0}
+nav button{flex:1;background:none;font-weight:600;padding:6px}
+nav button.active{background:linear-gradient(135deg,#6d28d9,#db2777);color:#fff}
 </style>
 </head>
 <body>
 <header>
-<b>📘 RadyGram</b> — <span id="score"></span>
-<nav>
-<button onclick="home()">الدروس</button>
-<button onclick="dict()">القاموس</button>
-<button onclick="about()">حول</button>
-</nav>
+<h1>🎓 RadyGram</h1>
+<p id="score"></p>
+<div class="track"><div id="bar"></div></div>
 </header>
 <main id="app"></main>
+<nav>
+<button onclick="home()">📚 الدروس</button>
+<button onclick="dict()">🔤 القاموس</button>
+<button onclick="about()">ℹ️ حول</button>
+</nav>
 
 <script>window.LESSONS=[];window.WORDS="";</script>
 <script src="./data.js"></script>
@@ -39,19 +54,25 @@ input{width:100%;margin-bottom:10px}
 <script src="./data4.js"></script>
 <script>
 const $=id=>document.getElementById(id);
+const COLORS=["#7c3aed","#db2777","#ea580c","#0d9488"];
 let done={};
 try{done=JSON.parse(localStorage.getItem("radygram_v2"))||{}}catch(e){}
-function score(){$("score").textContent=`أكملت ${Object.keys(done).length} من ${LESSONS.length} دروس`}
-function show(h){$("app").innerHTML=h;scrollTo(0,0);score()}
+function score(){
+const n=LESSONS.filter(l=>done[l.id]).length;
+$("score").textContent=`أكملت ${n} من ${LESSONS.length} دروس ${n?"— واصل يا بطل 🔥":"— يلا نبدأ 🚀"}`;
+$("bar").style.width=(LESSONS.length?n/LESSONS.length*100:0)+"%"}
+function show(h,tab){
+$("app").innerHTML=h;scrollTo(0,0);score();
+document.querySelectorAll("nav button").forEach((b,i)=>b.classList.toggle("active",i==tab))}
 function say(t){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";speechSynthesis.speak(u)}
 function home(){
-show(LESSONS.map((l,i)=>`<button class="wide" onclick="lesson(${i})">${done[l.id]?"✅":"📖"} ${i+1}. ${l.title}</button>`).join(""))
+show(LESSONS.map((l,i)=>`<button class="wide item" style="animation-delay:${i*40}ms" onclick="lesson(${i})"><span class="badge" style="background:${COLORS[i%4]}">${i+1}</span><b>${l.title}</b><span>${done[l.id]?"✅":"◀"}</span></button>`).join(""),0)
 }
 function lesson(i){
 const l=LESSONS[i];
 const text=l.text.trim().split("\n").map(x=>`<div dir="auto">${x}</div>`).join("");
 const ex=l.ex.trim().split("\n").map(x=>{const[en,ar]=x.split("|");return `<div class="en" onclick="say(this.firstElementChild.textContent)"><b>${en}</b> 🔊</div><div>${ar}</div>`}).join("");
-show(`<div class="card"><h2>${l.title}</h2>${text}</div><div class="card"><h3>أمثلة</h3>${ex}</div><div class="card"><h3>تمرين</h3><div id="quiz"></div></div>`);
+show(`<div class="card"><h2>${l.title}</h2>${text}</div><div class="card"><h3>💡 أمثلة</h3>${ex}</div><div class="card"><h3>✍️ تمرين</h3><div id="quiz"></div></div>`,0);
 quiz(i,0,0)
 }
 function quiz(i,n,right){
@@ -59,10 +80,10 @@ const l=LESSONS[i],qs=l.quiz.trim().split("\n");
 if(n==qs.length){
 const pass=right==qs.length;
 if(pass){done[l.id]=1;try{localStorage.setItem("radygram_v2",JSON.stringify(done))}catch(e){}score()}
-$("quiz").innerHTML=`<p>نتيجتك ${right} من ${qs.length} ${pass?"🎉":"— راجع الشرح وحاول تاني"}</p><button onclick="quiz(${i},0,0)">أعد التمرين</button> ${LESSONS[i+1]?`<button onclick="lesson(${i+1})">الدرس التالي</button>`:""}`;
+$("quiz").innerHTML=`<p>نتيجتك ${right} من ${qs.length} ${pass?"🎉 ممتاز!":"— راجع الشرح وحاول تاني 💪"}</p><button onclick="quiz(${i},0,0)">أعد التمرين</button> ${LESSONS[i+1]?`<button onclick="lesson(${i+1})">الدرس التالي</button>`:""}`;
 return}
 const[q,a,b,c,why]=qs[n].split("|");
-$("quiz").innerHTML=`<p dir="ltr">${q}</p>`;
+$("quiz").innerHTML=`<p dir="ltr"><b>${q}</b></p>`;
 let answered=false;
 [a,b,c].sort(()=>Math.random()-.5).forEach(o=>{
 const btn=document.createElement("button");
@@ -78,16 +99,15 @@ d.append(next);$("quiz").append(d)};
 $("quiz").append(btn)})
 }
 function dict(){
-show(`<input placeholder="ابحث بالعربي أو الإنجليزي" oninput="words(this.value)"><div id="list"></div>`);words("")
+show(`<input placeholder="🔍 ابحث بالعربي أو الإنجليزي" oninput="words(this.value)"><div id="list"></div>`,1);words("")
 }
 function words(q){
 q=q.trim().toLowerCase();
-const all=WORDS.split(";").map(x=>x.trim()).filter(Boolean);
-const f=all.filter(x=>x.toLowerCase().includes(q));
+const f=WORDS.split(";").map(x=>x.trim()).filter(x=>x&&x.toLowerCase().includes(q));
 $("list").innerHTML=`<p>${f.length} كلمة</p>`+f.map(x=>{const[en,ar]=x.split("=");return `<div class="card" onclick="say(this.firstElementChild.textContent)"><b>${en}</b> 🔊 — ${ar}</div>`}).join("")
 }
 function about(){
-show(`<div class="card"><h2>RadyGram</h2><p>تطبيق لتعلم قواعد الإنجليزية بشرح عربي وأمثلة وتمارين، مع قاموس.</p><p>الخصوصية: تقدمك محفوظ في جهازك فقط.</p><p>المطور: Ismail Ahmed Ismail<br>asmaylalrdy744@gmail.com</p></div>`)
+show(`<div class="card"><h2>RadyGram</h2><p>تطبيق لتعلم قواعد الإنجليزية بشرح عربي وأمثلة وتمارين، مع قاموس.</p><p>الخصوصية: تقدمك محفوظ في جهازك فقط.</p><p>المطور: Ismail Ahmed Ismail<br>asmaylalrdy744@gmail.com</p></div>`,2)
 }
 home();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
