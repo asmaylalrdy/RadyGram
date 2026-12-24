@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>RadyGram - قواعد الإنجليزية (Offline)</title>
+<style>
+:root{
+  --primary:#1d4ed8;
+  --primary2:#4338ca;
+  --bg:#f3f6fc;
+  --card:#ffffff;
+  --text:#0f172a;
+  --muted:#64748b;
+  --border:#e2e8f0;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;min-height:100%;font-family:Arial,"Noto Sans Arabic",sans-serif;background:var(--bg);color:var(--text);}
+button,input{font-family:inherit;}
+button{cursor:pointer;}
+.topbar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--border);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.brand{display:flex;align-items:center;gap:10px;}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold;}
+.pill{background:#eff6ff;color:var(--primary);border:1px solid #bfdbfe;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:bold;}
+.wrap{max-width:760px;margin:auto;padding:16px 16px 96px;}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;}
+.tab{border:1px solid var(--border);background:#fff;color:var(--text);padding:10px 14px;border-radius:12px;font-weight:bold;white-space:nowrap;}
+.tab.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+.panel{display:none;}
+.panel.active{display:block;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 4px 16px rgba(15,23,42,.04);}
+.muted{color:var(--muted);}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:bold;background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;}
+.btn.sec{background:#fff;color:var(--text);border:1px solid var(--border);}
+.btn.sm{padding:7px 12px;font-size:13px;border-radius:10px;}
+.rule-item{border:1px solid var(--border);border-radius:14px;padding:14px;margin-top:10px;background:#fafcff;}
+.en-box{direction:ltr;text-align:left;background:#f1f5f9;padding:10px 12px;border-radius:10px;margin:8px 0;font-family:Consolas,monospace;}
+.opt{display:block;width:100%;text-align:start;padding:12px 14px;margin:8px 0;border-radius:12px;border:1px solid var(--border);background:#fff;font-size:15px;}
+.opt.correct{background:#dcfce7;border-color:#86efac;color:#14532d;font-weight:bold;}
+.opt.wrong{background:#fee2e2;border-color:#fca5a5;color:#7f1d1d;font-weight:bold;}
+.feedback{margin-top:10px;padding:12px;border-radius:12px;line-height:1.6;}
+.feedback.ok{background:#dcfce7;color:#14532d;}
+.feedback.bad{background:#fef3c7;color:#78350f;}
+.search-inp{width:100%;padding:13px 14px;border-radius:13px;border:1px solid var(--border);font-size:16px;outline:none;background:#fff;}
+.dict-row{padding:12px 0;border-bottom:1px dashed var(--border);}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px;}
+.stat{background:#fff;border:1px solid var(--border);border-radius:14px;padding:12px;text-align:center;}
+.stat strong{display:block;font-size:20px;color:var(--primary);}
+.about-list{margin:10px 0 0;padding-inline-start:20px;line-height:1.8;color:var(--muted);}
+.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%) translateY(-120px);background:#0f172a;color:#fff;padding:11px 18px;border-radius:12px;z-index:100;transition:.25s;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">RG</div>
+    <div>
+      <strong>RadyGram</strong>
+      <div class="muted" style="font-size:12px;">Offline Grammar & Dictionary</div>
+    </div>
+  </div>
+  <div class="row">
+    <span class="pill" id="xpPill">0 XP</span>
+    <button type="button" class="btn sec sm" id="langBtn" onclick="toggleLang()">EN / عربي</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="stats">
+    <div class="stat"><strong id="statSolved">0</strong><span class="muted">أسئلة صحيحة</span></div>
+    <div class="stat"><strong id="statRules">5</strong><span class="muted">قواعد متاحة</span></div>
+    <div class="stat"><strong id="statWords">12</strong><span class="muted">كلمات القاموس</span></div>
+  </div>
+
+  <div class="tabs">
+    <button type="button" class="tab active" data-tab="rulesTab" onclick="openTab('rulesTab')">📘 القواعد</button>
+    <button type="button" class="tab" data-tab="quizTab" onclick="openTab('quizTab')">✍️ الاختبار والتصحيح</button>
+    <button type="button" class="tab" data-tab="dictTab" onclick="openTab('dictTab')">📖 القاموس</button>
+    <button type="button" class="tab" data-tab="settingsTab" onclick="openTab('settingsTab')">⚙️ الإعدادات</button>
+  </div>
+
+  <!-- GRAMMAR RULES -->
+  <section id="rulesTab" class="panel active">
+    <div class="card">
+      <div class="row">
+        <h2 style="margin:0;">شرح القواعد (عربي / إنجليزي)</h2>
+        <button type="button" class="btn sm" onclick="openTab('quizTab')">ابدأ الاختبار</button>
+      </div>
+      <div id="rulesList"></div>
+    </div>
+  </section>
+
+  <!-- QUIZ & CORRECTION -->
+  <section id="quizTab" class="panel">
+    <div class="card">
+      <div class="row">
+        <h2 style="margin:0;">اختبار وتصحيح فوري</h2>
+        <span class="pill" id="quizCounter">سؤال 1</span>
+      </div>
+      <div id="quizBox" style="margin-top:12px;"></div>
+      <div class="row" style="margin-top:14px;">
+        <button type="button" class="btn sec" onclick="prevQuiz()">⬅ السابق</button>
+        <button type="button" class="btn" onclick="nextQuiz()">التالي ➡</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFLINE DICTIONARY -->
+  <section id="dictTab" class="panel">
+    <div class="card">
+      <h2 style="margin-top:0;">القاموس المحلي (Offline)</h2>
+      <input id="dictSearch" class="search-inp" type="text" placeholder="ابحث بالعربية أو الإنجليزية..." oninput="renderDict()">
+      <div id="dictList" style="margin-top:10px;"></div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="settingsTab" class="panel">
+    <div class="card">
+      <h2 style="margin-top:0;">ℹ️ نبذة عن RadyGram</h2>
+      <p class="muted" style="line-height:1.75;margin:0;">
+        هل تجد قواعد الإنجليزية مربكة أو صعبة التثبيت؟ <strong>RadyGram</strong> يجمع لك الخلاصة في مكان واحد سريع وخفيف:
+      </p>
+      <ul class="about-list">
+        <li><strong>شرح ثنائي اللغة (عربي / إنجليزي):</strong> قواعد مبسطة مع أمثلة عملية ونطق صوتي واضح.</li>
+        <li><strong>اختبار وتصحيح فوري:</strong> لا يكتفي بـ «صح أو خطأ»، بل يوضح لك سبب الخطأ لتتعلم منه فورًا.</li>
+        <li><strong>قاموس مدمج يعمل Offline:</strong> ابحث عن الكلمات وتصنيفاتها وأمثلتها في أي وقت دون الحاجة لاتصال بالشبكة.</li>
+        <li><strong>خصوصية كاملة:</strong> تقدمك ونتائجك تُحفظ محليًا على جهازك فقط.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">الإعدادات</h2>
+      <div class="row" style="margin-bottom:12px;">
+        <div>
+          <strong>لغة الشرح الأساسية</strong>
+          <div class="muted" id="langStatus">العربية أولًا مع الإنجليزية</div>
+        </div>
+        <button type="button" class="btn sec sm" onclick="toggleLang()">تبديل</button>
+      </div>
+      <button type="button" class="btn sec" onclick="resetProgress()">🗑️ إعادة ضبط التقدم المحلي</button>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;">🔒 سياسة الخصوصية</h3>
+      <p class="muted" style="line-height:1.7;margin:0;">
+        يعمل التطبيق بالكامل دون إنترنت (Offline). لا يتم إرسال أي بيانات أو أسئلة أو إحصائيات إلى خوادم خارجية؛ جميع نتائجك وتفضيلاتك تُحفظ محليًا على جهازك فقط.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;">👨‍💻 معلومات المطور</h3>
+      <p class="muted" style="line-height:1.7;margin:0;">
+        الاسم: Ismail Ahmed Ismail<br>
+        البريد الإلكتروني: asmaylalrdy744@gmail.com
+      </p>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const STORAGE_KEY = "radygram_v1";
+let state = loadState();
+let quizIndex = 0;
+let answeredMap = {};
+
+const grammarRules = [
+  {
+    titleAr: "المضارع البسيط (Present Simple)",
+    titleEn: "Present Simple Tense",
+    ar: "يُستخدم للحقائق والعادات اليومية. نضيف (s/es) للفعل مع المفرد الغائب (he, she, it).",
+    en: "Used for facts and daily habits. Add -s/-es for he, she, it.",
+    exEn: "She studies English every day.",
+    exAr: "هي تدرس الإنجليزية كل يوم."
+  },
+  {
+    titleAr: "الماضي البسيط (Past Simple)",
+    titleEn: "Past Simple Tense",
+    ar: "يُستخدم لحدث انتهى في الماضي. نستخدم التصريف الثاني للفعل أو (did) في السؤال والنفي.",
+    en: "Used for completed actions in the past. Use V2 or 'did' in questions/negatives.",
+    exEn: "Did you finish your homework?",
+    exAr: "هل أنهيت واجبك المنزلي؟"
+  },
+  {
+    titleAr: "الأفعال المساعدة (Do / Does / Did)",
+    titleEn: "Auxiliary Verbs (Do / Does / Did)",
+    ar: "نستخدم (do) مع I/you/we/they، و(does) مع he/she/it في المضارع، و(did) للماضي.",
+    en: "Use 'do' with I/you/we/they, 'does' with he/she/it, and 'did' for past.",
+    exEn: "He does not speak French.",
+    exAr: "هو لا يتحدث الفرنسية."
+  },
+  {
+    titleAr: "حروف الجر الزمنية (In / On / At)",
+    titleEn: "Time Prepositions (In / On / At)",
+    ar: "In للشهور والسنوات والفترات، On للأيام والتواريخ، At للساعات المحددة.",
+    en: "In for months/years, On for days/dates, At for exact times.",
+    exEn: "The class starts at 5 PM on Monday.",
+    exAr: "تبدأ الحصة في الخامسة مساءً يوم الاثنين."
+  },
+  {
+    titleAr: "المقارنة والتفضيل (Comparatives)",
+    titleEn: "Comparatives & Superlatives",
+    ar: "نضيف (er + than) للصفات القصيرة عند المقارنة، أو (more + صفة + than) للصفات الطويلة.",
+    en: "Add -er + than for short adjectives, or more + adj + than for long ones.",
+    exEn: "This lesson is easier than the last one.",
+    exAr: "هذا الدرس أسهل من السابق."
+  }
+];
+
+const quizBank = [
+  {
+    qAr: "اختر الصيغة الصحيحة: Ali ____ to school every morning.",
+    qEn: "Choose the correct form: Ali ____ to school every morning.",
+    options: ["go", "goes", "going", "went"],
+    answer: 1,
+    fixAr: "الصحيح هو (goes) لأن Ali مفرد غائب في المضارع البسيط.",
+    fixEn: "Use 'goes' for third-person singular in Present Simple."
+  },
+  {
+    qAr: "اختر الصيغة الصحيحة: ____ they visit you yesterday?",
+    qEn: "Choose the correct form: ____ they visit you yesterday?",
+    options: ["Do", "Does", "Did", "Are"],
+    answer: 2,
+    fixAr: "الصحيح هو (Did) لأن الجملة تدل على الماضي (yesterday).",
+    fixEn: "Use 'Did' for past-tense questions."
+  },
+  {
+    qAr: "اختر حرف الجر المناسب: Our meeting is ____ Monday.",
+    qEn: "Choose the preposition: Our meeting is ____ Monday.",
+    options: ["in", "on", "at", "to"],
+    answer: 1,
+    fixAr: "نستخدم (on) مع أيام الأسبوع.",
+    fixEn: "Use 'on' with days of the week."
+  },
+  {
+    qAr: "اختر الصيغة الصحيحة: She ____ not like coffee.",
+    qEn: "Choose the correct form: She ____ not like coffee.",
+    options: ["do", "does", "did", "is"],
+    answer: 1,
+    fixAr: "نستخدم (does) مع الضمير She في نفي المضارع البسيط.",
+    fixEn: "Use 'does' with 'she' in Present Simple negatives."
+  }
+];
+
+const dictionary = [
+  {en:"rule",pos:"noun",ar:"قاعدة",ex:"Follow the grammar rule."},
+  {en:"sentence",pos:"noun",ar:"جملة",ex:"Write a complete sentence."},
+  {en:"verb",pos:"noun",ar:"فعل",ex:"Every sentence needs a verb."},
+  {en:"adjective",pos:"noun",ar:"صفة",ex:"Fast is an adjective."},
+  {en:"mistake",pos:"noun",ar:"خطأ",ex:"Learn from your mistake."},
+  {en:"improve",pos:"verb",ar:"يتحسن / يطور",ex:"Practice helps you improve."},
+  {en:"accurate",pos:"adj",ar:"دقيق",ex:"Give an accurate answer."},
+  {en:"compare",pos:"verb",ar:"يقارن",ex:"Compare both examples."},
+  {en:"habit",pos:"noun",ar:"عادة",ex:"Reading is a good habit."},
+  {en:"past",pos:"noun/adj",ar:"ماضٍ",ex:"In the past, we used paper."},
+  {en:"preposition",pos:"noun",ar:"حرف جر",ex:"In and on are prepositions."},
+  {en:"explain",pos:"verb",ar:"يشرح",ex:"Can you explain this rule?"}
+];
+
+function loadState(){
+  try{
+    const d = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    return {lang: d.lang === "en" ? "en" : "ar", xp: +d.xp || 0, solved: Array.isArray(d.solved) ? d.solved : []};
+  }catch(_){
+    return {lang:"ar", xp:0, solved:[]};
+  }
+}
+function saveState(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(_){}
+}
+function toggleLang(){
+  state.lang = state.lang === "ar" ? "en" : "ar";
+  saveState();
+  document.documentElement.lang = state.lang;
+  document.documentElement.dir = state.lang === "en" ? "ltr" : "rtl";
+  document.getElementById("langStatus").textContent = state.lang === "en" ? "English first with Arabic" : "العربية أولًا مع الإنجليزية";
+  renderRules();
+  renderQuiz();
+  showToast(state.lang === "en" ? "Switched to English" : "تم التبديل إلى العربية");
+}
+function openTab(id){
+  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active", t.dataset.tab===id));
+}
+function speak(txt){
+  if(!("speechSynthesis" in window)) return showToast("النطق غير مدعوم");
+  try{
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(txt);
+    u.lang = "en-US";
+    window.speechSynthesis.speak(u);
+  }catch(_){}
+}
+function renderRules(){
+  const enFirst = state.lang === "en";
+  document.getElementById("rulesList").innerHTML = grammarRules.map((r,i)=>`
+    <div class="rule-item">
+      <div class="row">
+        <strong>${i+1}. ${enFirst ? r.titleEn : r.titleAr}</strong>
+        <span class="pill">${enFirst ? r.titleAr : r.titleEn}</span>
+      </div>
+      <p style="margin:8px 0 4px;">${enFirst ? r.en : r.ar}</p>
+      <p class="muted" style="margin:0 0 8px;font-size:13px;">${enFirst ? r.ar : r.en}</p>
+      <div class="en-box">${r.exEn}</div>
+      <div class="row">
+        <span class="muted">${r.exAr}</span>
+        <button type="button" class="btn sec sm" onclick="speak('${esc(r.exEn)}')">🔊 نطق</button>
+      </div>
+    </div>
+  `).join("");
+}
+function renderQuiz(){
+  const item = quizBank[quizIndex];
+  const chosen = answeredMap[quizIndex];
+  document.getElementById("quizCounter").textContent = `سؤال ${quizIndex+1} / ${quizBank.length}`;
+  let fb = "";
+  if(chosen !== undefined){
+    const ok = chosen === item.answer;
+    fb = `<div class="feedback ${ok ? "ok" : "bad"}">
+      <strong>${ok ? "✅ إجابة صحيحة!" : "❌ تصحيح الإجابة:"}</strong><br>
+      ${state.lang === "en" ? item.fixEn : item.fixAr}
+    </div>`;
+  }
+  document.getElementById("quizBox").innerHTML = `
+    <p style="font-weight:bold;font-size:16px;">${state.lang === "en" ? item.qEn : item.qAr}</p>
+    ${item.options.map((op,idx)=>{
+      let cls = "opt";
+      if(chosen !== undefined){
+        if(idx === item.answer) cls += " correct";
+        else if(idx === chosen) cls += " wrong";
+      }
+      return `<button type="button" class="${cls}" onclick="answerQuiz(${idx})">${op}</button>`;
+    }).join("")}
+    ${fb}
+  `;
+}
+function answerQuiz(idx){
+  const item = quizBank[quizIndex];
+  const firstTime = answeredMap[quizIndex] === undefined;
+  answeredMap[quizIndex] = idx;
+  if(idx === item.answer && firstTime){
+    if(!state.solved.includes(quizIndex)) state.solved.push(quizIndex);
+    state.xp += 20;
+    saveState();
+    updateStats();
+    showToast("+20 XP");
+  }
+  renderQuiz();
+}
+function prevQuiz(){ quizIndex = (quizIndex - 1 + quizBank.length) % quizBank.length; renderQuiz(); }
+function nextQuiz(){ quizIndex = (quizIndex + 1) % quizBank.length; renderQuiz(); }
+function renderDict(){
+  const q = (document.getElementById("dictSearch").value || "").trim().toLowerCase();
+  const list = dictionary.filter(d => !q || d.en.includes(q) || d.ar.includes(q));
+  document.getElementById("dictList").innerHTML = list.map(d=>`
+    <div class="dict-row">
+      <div class="row">
+        <div><strong>${d.en}</strong> <span class="muted">(${d.pos})</span> — ${d.ar}</div>
+        <button type="button" class="btn sec sm" onclick="speak('${esc(d.en)}')">🔊</button>
+      </div>
+      <div class="muted" style="font-size:13px;margin-top:4px;">${d.ex}</div>
+    </div>
+  `).join("") || `<p class="muted">لا توجد نتائج مطابقة.</p>`;
+}
+function resetProgress(){
+  state = {lang: state.lang, xp:0, solved:[]};
+  answeredMap = {};
+  saveState();
+  updateStats();
+  renderQuiz();
+  showToast("تمت إعادة الضبط");
+}
+function updateStats(){
+  document.getElementById("xpPill").textContent = `${state.xp} XP`;
+  document.getElementById("statSolved").textContent = state.solved.length;
+  document.getElementById("statRules").textContent = grammarRules.length;
+  document.getElementById("statWords").textContent = dictionary.length;
+}
+function showToast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window.__t);
+  window.__t = setTimeout(()=>t.classList.remove("show"), 2200);
+}
+function esc(s){ return String(s).replace(/'/g,"&#39;"); }
+
+document.getElementById("langStatus").textContent = state.lang === "en" ? "English first with Arabic" : "العربية أولًا مع الإنجليزية";
+updateStats();
+renderRules();
+renderQuiz();
+renderDict();
+</script>
+</body>
+</html>
