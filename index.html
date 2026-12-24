@@ -29,8 +29,8 @@ h2,h3{margin:0 0 8px;color:#6d28d9}
 .wide.ok{background:#dcfce7;border-color:#22c55e}
 .wide.bad{background:#fee2e2;border-color:#ef4444}
 input{width:100%;background:#fff;border:2px solid #ddd6fe;margin-bottom:8px}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:10px;background:#fff;box-shadow:0 -4px 20px #4c1d951a;border-radius:24px 24px 0 0}
-nav button{flex:1;background:none;font-weight:600;padding:6px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:4px;padding:10px;background:#fff;box-shadow:0 -4px 20px #4c1d951a;border-radius:24px 24px 0 0}
+nav button{flex:1;background:none;font-weight:600;padding:6px 2px;font-size:14px}
 nav button.active{background:linear-gradient(135deg,#6d28d9,#db2777);color:#fff}
 </style>
 </head>
@@ -45,6 +45,7 @@ nav button.active{background:linear-gradient(135deg,#6d28d9,#db2777);color:#fff}
 <button onclick="home()">📚 الدروس</button>
 <button onclick="dict()">🔤 القاموس</button>
 <button onclick="about()">ℹ️ حول</button>
+<button onclick="share()">📤 مشاركة</button>
 </nav>
 
 <script>window.LESSONS=[];window.WORDS="";</script>
@@ -64,9 +65,15 @@ $("bar").style.width=(LESSONS.length?n/LESSONS.length*100:0)+"%"}
 function show(h,tab){
 $("app").innerHTML=h;scrollTo(0,0);score();
 document.querySelectorAll("nav button").forEach((b,i)=>b.classList.toggle("active",i==tab))}
+async function share(){
+const url=location.origin+location.pathname;
+const text="تعلم قواعد الإنجليزية بالعربي مع تطبيق RadyGram 🎓";
+if(navigator.share){try{await navigator.share({title:"RadyGram",text,url})}catch(e){}return}
+try{await navigator.clipboard.writeText(url);alert("تم نسخ رابط التطبيق ✅")}
+catch(e){location.href="https://wa.me/?text="+encodeURIComponent(text+" "+url)}}
 function say(t){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";speechSynthesis.speak(u)}
 function home(){
-show(LESSONS.map((l,i)=>`<button class="wide item" style="animation-delay:${i*40}ms" onclick="lesson(${i})"><span class="badge" style="background:${COLORS[i%4]}">${i+1}</span><b>${l.title}</b><span>${done[l.id]?"✅":"◀"}</span></button>`).join(""),0)
+show(LESSONS.map((l,i)=>`<button class="wide item" onclick="lesson(${i})"><span class="badge" style="background:${COLORS[i%4]}">${i+1}</span><b>${l.title}</b><span>${done[l.id]?"✅":"◀"}</span></button>`).join(""),0)
 }
 function lesson(i){
 const l=LESSONS[i];
