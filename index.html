@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
 <title>RadyGram - قواعد الإنجليزية (Offline)</title>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#1d4ed8">
 <style>
 :root{
   --primary:#1d4ed8;
@@ -136,6 +138,13 @@ button{cursor:pointer;}
       <h2 style="margin-top:0;">الإعدادات</h2>
       <div class="row" style="margin-bottom:12px;">
         <div>
+          <strong>رقم الإصدار</strong>
+          <div class="muted">v1.0.0 (PWA Offline)</div>
+        </div>
+        <span class="pill">v1.0.0</span>
+      </div>
+      <div class="row" style="margin-bottom:12px;">
+        <div>
           <strong>لغة الشرح الأساسية</strong>
           <div class="muted" id="langStatus">العربية أولًا مع الإنجليزية</div>
         </div>
@@ -164,6 +173,7 @@ button{cursor:pointer;}
 <div id="toast" class="toast"></div>
 
 <script>
+const APP_VERSION = "v1.0.0";
 const STORAGE_KEY = "radygram_v1";
 let state = loadState();
 let quizIndex = 0;
@@ -390,6 +400,12 @@ function showToast(msg){
   window.__t = setTimeout(()=>t.classList.remove("show"), 2200);
 }
 function esc(s){ return String(s).replace(/'/g,"&#39;"); }
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
 
 document.getElementById("langStatus").textContent = state.lang === "en" ? "English first with Arabic" : "العربية أولًا مع الإنجليزية";
 updateStats();
