@@ -54,6 +54,7 @@ nav button.active{background:linear-gradient(135deg,#6d28d9,#db2777);color:#fff}
 <script src="./data3.js"></script>
 <script src="./data4.js"></script>
 <script>
+const APP_VERSION="v1.0.3";
 const $=id=>document.getElementById(id);
 const COLORS=["#7c3aed","#db2777","#ea580c","#0d9488"];
 let done={};
@@ -114,7 +115,7 @@ const f=WORDS.split(";").map(x=>x.trim()).filter(x=>x&&x.toLowerCase().includes(
 $("list").innerHTML=`<p>${f.length} كلمة</p>`+f.map(x=>{const[en,ar]=x.split("=");return `<div class="card" onclick="say(this.firstElementChild.textContent)"><b>${en}</b> 🔊 — ${ar}</div>`}).join("")
 }
 function about(){
-show(`<div class="card"><h2>RadyGram</h2><p>تطبيق لتعلم قواعد الإنجليزية بشرح عربي وأمثلة وتمارين، مع قاموس.</p><p>الخصوصية: تقدمك محفوظ في جهازك فقط.</p><p>المطور: Ismail Ahmed Ismail<br>asmaylalrdy744@gmail.com</p></div>`,2)
+show(`<div class="card"><h2>RadyGram</h2><p>تطبيق لتعلم قواعد الإنجليزية بشرح عربي وأمثلة وتمارين، مع قاموس.</p><p>الخصوصية: تقدمك محفوظ في جهازك فقط.</p><p>المطور: Ismail Ahmed Ismail<br>asmaylalrdy744@gmail.com</p><p>رقم الإصدار: <bdi>${APP_VERSION}</bdi></p></div>`,2)
 }
 home();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
