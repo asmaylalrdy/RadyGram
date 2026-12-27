@@ -73,21 +73,22 @@ nav button.active{background:linear-gradient(135deg,#6d28d9,#db2777);color:#fff}
 <script src="./data3.js"></script>
 <script src="./data4.js"></script>
 <script>
-const APP_VERSION="v2.1.0";
+const APP_VERSION="v2.2.0";
 const $=id=>document.getElementById(id);
 const COLORS=["#7c3aed","#db2777","#ea580c","#0d9488"];
 let done={};
 try{done=JSON.parse(localStorage.getItem("radygram_v2"))||{}}catch(e){}
 let started=false;
 try{started=!!localStorage.getItem("radygram_started")}catch(e){}
-if(!started&&!Object.keys(done).length)$("landing").style.display="block";
+const standalone=matchMedia("(display-mode: standalone)").matches;
+if(!standalone||(!started&&!Object.keys(done).length))$("landing").style.display="block";
 function start(){
 try{localStorage.setItem("radygram_started","1")}catch(e){}
 $("landing").style.display="none"}
 let installEvent=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvent=e});
 addEventListener("appinstalled",()=>$("install").style.display="none");
-if(matchMedia("(display-mode: standalone)").matches)$("install").style.display="none";
+if(standalone)$("install").style.display="none";
 async function install(){
 if(!installEvent){alert("من قائمة المتصفح ⋮ اختار: تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية");return}
 installEvent.prompt();await installEvent.userChoice;installEvent=null}
