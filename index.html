@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:Cairo,Arial,sans-serif;background:#f6f3ff;color:#241b3a;line-height:1.8;padding-bottom:90px}
+body{margin:0;font-family:Cairo,Arial,sans-serif;background:#f6f3ff;color:#241b3a;line-height:1.8;padding-bottom:100px}
 header{background:linear-gradient(135deg,#6d28d9,#db2777);color:#fff;padding:20px 18px 24px;border-radius:0 0 28px 28px;box-shadow:0 8px 24px #6d28d944}
 header h1{margin:0;font-size:26px}
 header p{margin:0 0 10px;opacity:.9}
@@ -20,6 +20,10 @@ button,input{font:inherit;color:inherit;border:0;border-radius:16px;padding:10px
 button:active{transform:scale(.97)}
 .card{background:#fff;border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 4px 18px #4c1d9514}
 h2,h3{margin:0 0 8px;color:#6d28d9}
+.doc h2{border-bottom:3px solid #ede9fe;padding-bottom:10px;margin-bottom:14px}
+.doc h3{color:#db2777;margin-top:20px}
+.info{background:#f5f3ff;border-right:5px solid #db2777;border-radius:16px;padding:4px 16px}
+.info a{color:#6d28d9;font-weight:800;word-break:break-all}
 .wide{display:block;width:100%;text-align:start;margin-bottom:10px;background:#fff;border:2px solid #ede9fe}
 .item{display:flex;align-items:center;gap:12px;box-shadow:0 4px 14px #4c1d9512;animation:up .35s both}
 .badge{flex:none;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:19px}
@@ -29,8 +33,9 @@ h2,h3{margin:0 0 8px;color:#6d28d9}
 .wide.ok{background:#dcfce7;border-color:#22c55e}
 .wide.bad{background:#fee2e2;border-color:#ef4444}
 input{width:100%;background:#fff;border:2px solid #ddd6fe;margin-bottom:8px}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:4px;padding:10px;background:#fff;box-shadow:0 -4px 20px #4c1d951a;border-radius:24px 24px 0 0}
-nav button{flex:1;background:none;font-weight:600;padding:6px 2px;font-size:14px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:2px;padding:8px 4px;background:#fff;box-shadow:0 -4px 20px #4c1d951a;border-radius:24px 24px 0 0}
+nav button{flex:1;background:none;font-weight:600;padding:4px 0;font-size:12px}
+nav button span{display:block;font-size:20px}
 nav button.active{background:linear-gradient(135deg,#6d28d9,#db2777);color:#fff}
 #landing{display:none;position:fixed;inset:0;z-index:10;overflow:auto;background:linear-gradient(160deg,#6d28d9,#db2777);color:#fff;text-align:center;padding:30px 20px}
 #landing>*{max-width:480px;margin-left:auto;margin-right:auto}
@@ -61,10 +66,11 @@ nav button.active{background:linear-gradient(135deg,#6d28d9,#db2777);color:#fff}
 </header>
 <main id="app"></main>
 <nav>
-<button onclick="home()">📚 الدروس</button>
-<button onclick="dict()">🔤 القاموس</button>
-<button onclick="about()">ℹ️ حول</button>
-<button onclick="share()">📤 مشاركة</button>
+<button onclick="home()"><span>📚</span>الدروس</button>
+<button onclick="dict()"><span>🔤</span>القاموس</button>
+<button onclick="privacy()"><span>🛡️</span>الخصوصية</button>
+<button onclick="developer()"><span>👨‍💻</span>المطور</button>
+<button onclick="share()"><span>📤</span>مشاركة</button>
 </nav>
 
 <script>window.LESSONS=[];window.WORDS="";</script>
@@ -73,7 +79,7 @@ nav button.active{background:linear-gradient(135deg,#6d28d9,#db2777);color:#fff}
 <script src="./data3.js"></script>
 <script src="./data4.js"></script>
 <script>
-const APP_VERSION="v2.2.0";
+const APP_VERSION="v2.3.0";
 const $=id=>document.getElementById(id);
 const COLORS=["#7c3aed","#db2777","#ea580c","#0d9488"];
 let done={};
@@ -147,8 +153,30 @@ q=q.trim().toLowerCase();
 const f=WORDS.split(";").map(x=>x.trim()).filter(x=>x&&x.toLowerCase().includes(q));
 $("list").innerHTML=`<p>${f.length} كلمة</p>`+f.map(x=>{const[en,ar]=x.split("=");return `<div class="card" onclick="say(this.firstElementChild.textContent)"><b>${en}</b> 🔊 — ${ar}</div>`}).join("")
 }
-function about(){
-show(`<div class="card"><h2>RadyGram</h2><p>تطبيق لتعلم قواعد الإنجليزية بشرح عربي وأمثلة وتمارين، مع قاموس.</p><p>الخصوصية: تقدمك محفوظ في جهازك فقط.</p><p>المطور: Ismail Ahmed Ismail<br>asmaylalrdy744@gmail.com</p><p>رقم الإصدار: <bdi>${APP_VERSION}</bdi></p><button onclick="$('landing').style.display='block'">صفحة الترحيب</button></div>`,2)
+function privacy(){
+show(`<div class="card doc"><h2>🛡️ سياسة الخصوصية</h2>
+<p>نحن في تطبيق <b>«RadyGram» (${APP_VERSION})</b> نحترم خصوصيتك ونلتزم بحماية بياناتك الشخصية وتقديم تجربة تعليمية آمنة وشفافة.</p>
+<h3>1. البيانات التي يتم حفظها</h3>
+<p>يعمل التطبيق دون الحاجة لإنشاء حساب. يتم حفظ تقدمك في الدروس محلياً على جهازك فقط.</p>
+<h3>2. مشاركة البيانات</h3>
+<p>لا يقوم التطبيق ببيع أو تأجير أو مشاركة أي بيانات شخصية. التطبيق مستضاف على Vercel ويستخدم خطوط Google، وقد تتلقى هذه الخدمات بيانات تقنية مثل عنوان IP عند الاتصال بالإنترنت.</p>
+<h3>3. التواصل والاستفسارات</h3>
+<p>لأي استفسار عن الخصوصية أو محتوى التطبيق، يسعدنا تواصلك مع المطور عبر البريد الموضح في صفحة «تعريف بالمطور».</p></div>`,2)
+}
+function developer(){
+show(`<div class="card doc"><h2>👨‍💻 تعريف بالمطور</h2>
+<p>تم تصميم وتطوير تطبيق <b>«RadyGram»</b> ليكون مرجعاً تعليمياً رقمياً ميسّراً يخدم الطلاب في تعلم قواعد اللغة الإنجليزية بالعربية.</p>
+<div class="info">
+<p><b>الاسم:</b> <bdi>Ismail Ahmed Ismail</bdi></p>
+<p><b>البريد الإلكتروني للتواصل:</b><br><a href="mailto:asmaylalrdy744@gmail.com">asmaylalrdy744@gmail.com</a></p>
+<p><b>المستودع:</b> <bdi>RadyGram</bdi></p>
+<p><b>رقم الإصدار:</b> <bdi>${APP_VERSION}</bdi></p>
+<p><b>مجال العمل:</b> تطوير تطبيقات الويب التقدمية (PWA) والتطبيقات التعليمية والخدمية باللغة العربية.</p>
+</div>
+<h3>ملاحظاتك واقتراحاتك</h3>
+<p>رأيك يهمنا في تطوير التطبيق.</p>
+<p><a href="mailto:asmaylalrdy744@gmail.com?subject=RadyGram">✉️ أرسل اقتراحك</a></p>
+<button onclick="$('landing').style.display='block'">صفحة الترحيب</button></div>`,3)
 }
 home();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
