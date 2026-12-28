@@ -8,40 +8,43 @@
 <meta name="theme-color" content="#6d28d9">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
 <style>
+:root{--bg:#f6f3ff;--card:#fff;--text:#241b3a;--soft:#ede9fe;--tint:#f5f3ff;--head:#6d28d9;--ok:#dcfce7;--bad:#fee2e2}
+body.dark{--bg:#130f24;--card:#211a3b;--text:#ede9fe;--soft:#372b63;--tint:#2b2250;--head:#c4b5fd;--ok:#14532d;--bad:#7f1d1d;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:Cairo,Arial,sans-serif;background:#f6f3ff;color:#241b3a;line-height:1.8;padding-bottom:100px}
-header{background:linear-gradient(135deg,#6d28d9,#db2777);color:#fff;padding:20px 18px 24px;border-radius:0 0 28px 28px;box-shadow:0 8px 24px #6d28d944}
+body{margin:0;font-family:Cairo,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.8;padding-bottom:100px}
+header{position:relative;background:linear-gradient(135deg,#6d28d9,#db2777);color:#fff;padding:20px 18px 24px;border-radius:0 0 28px 28px;box-shadow:0 8px 24px #6d28d944}
 header h1{margin:0;font-size:26px}
 header p{margin:0 0 10px;opacity:.9}
+#theme{position:absolute;top:18px;left:18px;background:#ffffff33;font-size:20px;padding:6px 12px}
 .track{height:10px;background:#ffffff40;border-radius:9px;overflow:hidden}
 #bar{height:100%;width:0;background:#fde047;transition:width .5s}
 main{max-width:720px;margin:auto;padding:16px}
-button,input{font:inherit;color:inherit;border:0;border-radius:16px;padding:10px 16px;background:#ede9fe}
+button,input{font:inherit;color:var(--text);border:0;border-radius:16px;padding:10px 16px;background:var(--soft)}
 button:active{transform:scale(.97)}
-.card{background:#fff;border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 4px 18px #4c1d9514}
-h2,h3{margin:0 0 8px;color:#6d28d9}
-.doc h2{border-bottom:3px solid #ede9fe;padding-bottom:10px;margin-bottom:14px}
+.card{background:var(--card);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 4px 18px #4c1d9514}
+h2,h3{margin:0 0 8px;color:var(--head)}
+.doc h2{border-bottom:3px solid var(--soft);padding-bottom:10px;margin-bottom:14px}
 .doc h3{color:#db2777;margin-top:20px}
-.info{background:#f5f3ff;border-right:5px solid #db2777;border-radius:16px;padding:4px 16px}
-.info a{color:#6d28d9;font-weight:800;word-break:break-all}
-.wide{display:block;width:100%;text-align:start;margin-bottom:10px;background:#fff;border:2px solid #ede9fe}
+.info{background:var(--tint);border-right:5px solid #db2777;border-radius:16px;padding:4px 16px}
+.info a,.doc a{color:var(--head);font-weight:800;word-break:break-all}
+.wide{display:block;width:100%;text-align:start;margin-bottom:10px;background:var(--card);border:2px solid var(--soft)}
 .item{display:flex;align-items:center;gap:12px;box-shadow:0 4px 14px #4c1d9512;animation:up .35s both}
 .badge{flex:none;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:19px}
 .item b{flex:1}
 @keyframes up{from{opacity:0;transform:translateY(12px)}}
-.en{direction:ltr;text-align:left;background:#f5f3ff;border-left:5px solid #db2777;border-radius:14px;padding:10px 14px;margin:12px 0 4px}
-.wide.ok{background:#dcfce7;border-color:#22c55e}
-.wide.bad{background:#fee2e2;border-color:#ef4444}
-input{width:100%;background:#fff;border:2px solid #ddd6fe;margin-bottom:8px}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:2px;padding:8px 4px;background:#fff;box-shadow:0 -4px 20px #4c1d951a;border-radius:24px 24px 0 0}
-nav button{flex:1;background:none;font-weight:600;padding:4px 0;font-size:12px}
+.en{direction:ltr;text-align:left;background:var(--tint);border-left:5px solid #db2777;border-radius:14px;padding:10px 14px;margin:12px 0 4px}
+.wide.ok{background:var(--ok);border-color:#22c55e}
+.wide.bad{background:var(--bad);border-color:#ef4444}
+input{width:100%;background:var(--card);border:2px solid var(--soft);margin-bottom:8px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:4px;padding:8px;background:var(--card);box-shadow:0 -4px 20px #4c1d951a;border-radius:24px 24px 0 0}
+nav button{flex:1;background:none;font-weight:600;padding:4px 0;font-size:13px}
 nav button span{display:block;font-size:20px}
 nav button.active{background:linear-gradient(135deg,#6d28d9,#db2777);color:#fff}
 #landing{display:none;position:fixed;inset:0;z-index:10;overflow:auto;background:linear-gradient(160deg,#6d28d9,#db2777);color:#fff;text-align:center;padding:30px 20px}
 #landing>*{max-width:480px;margin-left:auto;margin-right:auto}
 #landing img{display:block;width:120px;border-radius:28px;animation:up .6s both}
 #landing h1{margin-top:12px;margin-bottom:0;font-size:32px}
-#landing .card{color:#241b3a;text-align:start;margin-top:12px;margin-bottom:0;padding:12px 16px}
+#landing .card{color:var(--text);text-align:start;margin-top:12px;margin-bottom:0;padding:12px 16px}
 #landing button{display:block;width:100%;margin-top:14px;font-weight:800}
 #start{background:#fde047;color:#3b0764;font-size:20px}
 #install{background:#ffffff26;color:#fff}
@@ -60,6 +63,7 @@ nav button.active{background:linear-gradient(135deg,#6d28d9,#db2777);color:#fff}
 </div>
 
 <header>
+<button id="theme" onclick="toggleTheme()" aria-label="الوضع الداكن">🌙</button>
 <h1>🎓 RadyGram</h1>
 <p id="score"></p>
 <div class="track"><div id="bar"></div></div>
@@ -68,8 +72,7 @@ nav button.active{background:linear-gradient(135deg,#6d28d9,#db2777);color:#fff}
 <nav>
 <button onclick="home()"><span>📚</span>الدروس</button>
 <button onclick="dict()"><span>🔤</span>القاموس</button>
-<button onclick="privacy()"><span>🛡️</span>الخصوصية</button>
-<button onclick="developer()"><span>👨‍💻</span>المطور</button>
+<button onclick="settings()"><span>⚙️</span>الإعدادات</button>
 <button onclick="share()"><span>📤</span>مشاركة</button>
 </nav>
 
@@ -79,9 +82,17 @@ nav button.active{background:linear-gradient(135deg,#6d28d9,#db2777);color:#fff}
 <script src="./data3.js"></script>
 <script src="./data4.js"></script>
 <script>
-const APP_VERSION="v2.3.0";
+const APP_VERSION="v2.4.0";
 const $=id=>document.getElementById(id);
 const COLORS=["#7c3aed","#db2777","#ea580c","#0d9488"];
+function setTheme(dark){
+document.body.classList.toggle("dark",dark);
+$("theme").textContent=dark?"☀️":"🌙"}
+function toggleTheme(){
+const dark=!document.body.classList.contains("dark");
+setTheme(dark);
+try{localStorage.setItem("radygram_dark",dark?"1":"0")}catch(e){}}
+try{setTheme(localStorage.getItem("radygram_dark")=="1")}catch(e){}
 let done={};
 try{done=JSON.parse(localStorage.getItem("radygram_v2"))||{}}catch(e){}
 let started=false;
@@ -153,18 +164,26 @@ q=q.trim().toLowerCase();
 const f=WORDS.split(";").map(x=>x.trim()).filter(x=>x&&x.toLowerCase().includes(q));
 $("list").innerHTML=`<p>${f.length} كلمة</p>`+f.map(x=>{const[en,ar]=x.split("=");return `<div class="card" onclick="say(this.firstElementChild.textContent)"><b>${en}</b> 🔊 — ${ar}</div>`}).join("")
 }
+const BACK=`<button class="wide" onclick="settings()">➡ رجوع للإعدادات</button>`;
+function settings(){
+show(`<div class="card doc"><h2>⚙️ الإعدادات</h2>
+<button class="wide" onclick="privacy()">🛡️ سياسة الخصوصية</button>
+<button class="wide" onclick="developer()">👨‍💻 تعريف بالمطور</button>
+<button class="wide" onclick="$('landing').style.display='block'">👋 صفحة الترحيب</button>
+<p>رقم الإصدار: <bdi>${APP_VERSION}</bdi></p></div>`,2)
+}
 function privacy(){
-show(`<div class="card doc"><h2>🛡️ سياسة الخصوصية</h2>
+show(`${BACK}<div class="card doc"><h2>🛡️ سياسة الخصوصية</h2>
 <p>نحن في تطبيق <b>«RadyGram» (${APP_VERSION})</b> نحترم خصوصيتك ونلتزم بحماية بياناتك الشخصية وتقديم تجربة تعليمية آمنة وشفافة.</p>
 <h3>1. البيانات التي يتم حفظها</h3>
-<p>يعمل التطبيق دون الحاجة لإنشاء حساب. يتم حفظ تقدمك في الدروس محلياً على جهازك فقط.</p>
+<p>يعمل التطبيق دون الحاجة لإنشاء حساب. يتم حفظ تقدمك في الدروس وتفضيلاتك (مثل الوضع الداكن) محلياً على جهازك فقط.</p>
 <h3>2. مشاركة البيانات</h3>
 <p>لا يقوم التطبيق ببيع أو تأجير أو مشاركة أي بيانات شخصية. التطبيق مستضاف على Vercel ويستخدم خطوط Google، وقد تتلقى هذه الخدمات بيانات تقنية مثل عنوان IP عند الاتصال بالإنترنت.</p>
 <h3>3. التواصل والاستفسارات</h3>
 <p>لأي استفسار عن الخصوصية أو محتوى التطبيق، يسعدنا تواصلك مع المطور عبر البريد الموضح في صفحة «تعريف بالمطور».</p></div>`,2)
 }
 function developer(){
-show(`<div class="card doc"><h2>👨‍💻 تعريف بالمطور</h2>
+show(`${BACK}<div class="card doc"><h2>👨‍💻 تعريف بالمطور</h2>
 <p>تم تصميم وتطوير تطبيق <b>«RadyGram»</b> ليكون مرجعاً تعليمياً رقمياً ميسّراً يخدم الطلاب في تعلم قواعد اللغة الإنجليزية بالعربية.</p>
 <div class="info">
 <p><b>الاسم:</b> <bdi>Ismail Ahmed Ismail</bdi></p>
@@ -175,8 +194,7 @@ show(`<div class="card doc"><h2>👨‍💻 تعريف بالمطور</h2>
 </div>
 <h3>ملاحظاتك واقتراحاتك</h3>
 <p>رأيك يهمنا في تطوير التطبيق.</p>
-<p><a href="mailto:asmaylalrdy744@gmail.com?subject=RadyGram">✉️ أرسل اقتراحك</a></p>
-<button onclick="$('landing').style.display='block'">صفحة الترحيب</button></div>`,3)
+<p><a href="mailto:asmaylalrdy744@gmail.com?subject=RadyGram">✉️ أرسل اقتراحك</a></p></div>`,2)
 }
 home();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
